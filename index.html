@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Modelo: Portfólio de História</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7dd3fc;--muted:#94a3b8;--paper:#fffef6}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef6;background:linear-gradient(180deg,#07102a 0%, #071726 50%, #03202b 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .wrap{width:1100px;max-width:100%;display:grid;grid-template-columns:360px 1fr;gap:28px}
+    .sidebar{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:20px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.03)}
+    header h1{font-size:18px;margin:0 0 6px;color:var(--accent)}
+    header p{margin:0;color:var(--muted);font-size:13px}
+    .cover-sample{margin-top:18px;background:var(--paper);color:#071024;padding:12px;border-radius:10px}
+    .cover-sample pre{margin:0;font-family:inherit;white-space:pre-wrap}
+    main{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:22px;border-radius:14px;box-shadow:0 12px 40px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03);overflow:auto}
+    .card{background:linear-gradient(180deg,#051223 0%, #061730 100%);padding:18px;border-radius:12px;margin-bottom:18px;border:1px solid rgba(255,255,255,0.03)}
+    h2{margin:0 0 8px;font-size:16px;color:var(--paper)}
+    p, li{color:#cfe8fb;font-size:14px;line-height:1.45}
+    .controls{display:flex;gap:10px;margin-bottom:10px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--accent);cursor:pointer;font-weight:600}
+    button:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.4)}
+    .section-content{background:linear-gradient(180deg,#f8fafc 0%, #fffef6 100%);color:#071024;padding:14px;border-radius:8px;margin-top:8px;font-family:Georgia, 'Times New Roman', serif}
+    .copy-note{font-size:12px;color:var(--muted);margin-top:8px}
+    .animate-float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .print-only{display:none}
+    @media print{body{background:white;color:black} .sidebar, button{display:none} main{box-shadow:none;border:none} .wrap{grid-template-columns:1fr} .section-content{background:white;border:1px solid #ddd}}
+    .copy-btn{float:right;background:#07263a;border:1px solid rgba(255,255,255,0.06);color:var(--paper)}
+    .title-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .small{font-size:13px;color:var(--muted)}
+    .accent-bar{height:6px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#60a5fa)}
+    .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <header>
+        <h1>Modelo Portfólio</h1>
+        <p>Abra cada bloco, copie à mão e cole no teu A4. Use imprimir se preferir.</p>
+      </header>
+
+      <div class="cover-sample animate-float">
+        <pre>PORTFÓLIO DE HISTÓRIA
+
+Nome: Kauã ______________________
+Turma: _________________________
+Matéria: História
+Professor(a): ___________________
+Data: ____/____/______
+
+(desenho simples no rodapé)</pre>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="small">Ações rápidas</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button onclick="window.print()">Imprimir (A4)</button>
+          <button onclick="copyAll()">Copiar tudo</button>
+        </div>
+        <div class="hint">Dica: copia seção por seção pra ficar mais fácil de transcrever à mão.</div>
+      </div>
+
+      <div style="margin-top:18px; font-size:13px;color:var(--muted)">
+        <strong>Como usar</strong>
+        <ol style="padding-left:16px;margin:8px 0">
+          <li>Abre a seção que quer copiar.</li>
+          <li>Clica em copiar ao lado do texto.</li>
+          <li>Transcreve à mão na folha A4, uma atividade por folha.</li>
+        </ol>
+      </div>
+    </aside>
+
+    <main>
+      <div class="card">
+        <div class="title-line">
+          <h2>Introdução e instruções</h2>
+          <button class="copy-btn" data-src="intro" onclick="copySection('intro')">Copiar</button>
+        </div>
+        <div id="intro" class="section-content">
+          Aqui está o texto pronto para copiar à mão. Evite copiar as instruções entre parênteses. Cada atividade deve ficar em uma folha A4 separada.
+        </div>
+      </div>
+
+      <!-- 1 -->
+      <div class="card">
+        <div class="title-line">
+          <h2>1. Quadro resumo – Antigo Regime</h2>
+          <button class="copy-btn" data-src="q1" onclick="copySection('q1')">Copiar</button>
+        </div>
+        <div id="q1" class="section-content">
+          <strong>Política:</strong> O poder era concentrado nas mãos do rei. Ele mandava em tudo e tomava todas as decisões.
+
+          <strong>Economia:</strong> Era baseada no mercantilismo, buscando acumular ouro e prata e controlar o comércio.
+
+          <strong>Sociedade:</strong> Era dividida em grupos com pouca mobilidade social. O clero e a nobreza tinham privilégios, e o povo não tinha direitos.
+        </div>
+        <div class="copy-note">Clique em copiar e depois cola num bloco de notas pra facilitar a cópia manual.</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="card">
+        <div class="title-line">
+          <h2>2. Mapa conceitual – Sistema Colonial</h2>
+          <button class="copy-btn" data-src="q2" onclick="copySection('q2')">Copiar</button>
+        </div>
+        <div id="q2" class="section-content">
+          Sistema Colonial
+
+          -> Metrópole: país europeu que dominava as colônias
+
+          -> Colônia: território explorado pela metrópole
+
+          -> Pacto Colonial: colônia só podia negociar com a metrópole
+
+          -> Exclusividade Comercial: garantia de lucro pra metrópole
+
+          -> Exploração Econômica: uso do trabalho escravizado e extração de recursos naturais
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="card">
+        <div class="title-line">
+          <h2>3. Economia do Brasil Colonial</h2>
+          <button class="copy-btn" data-src="q3" onclick="copySection('q3')">Copiar</button>
+        </div>
+        <div id="q3" class="section-content">
+          A produção de açúcar foi muito importante para o Brasil colonial, porque era o principal produto de exportação. O açúcar dava lucro para Portugal e sustentava a economia da colônia. O trabalho era feito por pessoas escravizadas nos engenhos do Nordeste. Esse comércio fez Portugal ficar mais rico durante muito tempo.
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="card">
+        <div class="title-line">
+          <h2>4. Sociedade Colonial</h2>
+          <button class="copy-btn" data-src="q4" onclick="copySection('q4')">Copiar</button>
+        </div>
+        <div id="q4" class="section-content">
+          1. Brancos da elite: donos de engenho e ricos.
+
+          2. Colonos brancos pobres: trabalhadores livres e pequenos produtores.
+
+          3. Mestiços: mistura de europeus, africanos e indígenas.
+
+          4. Indígenas: explorados, catequizados e expulsos das terras.
+
+          5. Africanos escravizados: base do trabalho na colônia, sem liberdade.
+
+          Depois desenhe uma pirâmide e pinte cada parte antes de escrever os nomes dentro.
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="card">
+        <div class="title-line">
+          <h2>5. Diáspora Africana</h2>
+          <button class="copy-btn" data-src="q5" onclick="copySection('q5')">Copiar</button>
+        </div>
+        <div id="q5" class="section-content">
+          A diáspora africana foi a saída forçada de milhões de africanos de seus países para serem escravizados nas Américas. No Brasil, esses povos foram trazidos para trabalhar nas plantações e engenhos. Esse processo está ligado à escravidão, que sustentava a economia colonial. Mesmo com tanto sofrimento, os africanos trouxeram suas culturas, religiões e costumes, que fazem parte da cultura brasileira até hoje.
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="card">
+        <div class="title-line">
+          <h2>6. Expansão Territorial</h2>
+          <button class="copy-btn" data-src="q6" onclick="copySection('q6')">Copiar</button>
+        </div>
+        <div id="q6" class="section-content">
+          A expansão territorial aconteceu quando os bandeirantes foram para o interior do país, buscando ouro e capturando indígenas. No sul, a pecuária se desenvolveu e ajudou a alimentar as regiões produtoras de açúcar. Esses movimentos ampliaram o território brasileiro além do litoral.
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="card">
+        <div class="title-line">
+          <h2>7. Invasão Holandesa no Brasil</h2>
+          <button class="copy-btn" data-src="q7" onclick="copySection('q7')">Copiar</button>
+        </div>
+        <div id="q7" class="section-content">
+          Os holandeses invadiram o Brasil por causa do comércio do açúcar. Eles ocuparam parte do Nordeste, principalmente Pernambuco, entre 1630 e 1654. Durante esse tempo, o governo de Maurício de Nassau trouxe melhorias para o Recife, promoveu estudos científicos e liberdade religiosa. A população local resistiu à presença dos holandeses e conseguiu expulsá-los nas batalhas de Guararapes, em 1654.
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+      <div style="text-align:center;color:var(--muted);font-size:13px">Feito para transcrever rápido. Se quiser alterações, pede aí.</div>
+    </main>
+  </div>
+
+  <script>
+    function copySection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const text = el.innerText.trim();
+      navigator.clipboard?.writeText(text).then(()=>{
+        alert('Texto copiado. Cola num bloco de notas e usa pra transcrever à mão.');
+      }).catch(()=>{
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); alert('Texto copiado. Cola num bloco de notas e usa pra transcrever à mão.');
+      });
+    }
+    function copyAll(){
+      const nodes = document.querySelectorAll('.section-content');
+      let all = '';
+      nodes.forEach(n=>{all += n.innerText.trim() + '\n\n'});
+      navigator.clipboard?.writeText(all).then(()=>{alert('Tudo copiado.');}).catch(()=>{const ta=document.createElement('textarea');ta.value=all;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);alert('Tudo copiado.');});
+    }
+  </script>
+</body>
+</html>
